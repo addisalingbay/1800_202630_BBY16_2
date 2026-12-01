@@ -1,4 +1,3 @@
-
 import { db } from './firebaseConfig.js';
 import { doc, getDoc } from 'firebase/firestore';
 
@@ -6,7 +5,8 @@ import { doc, getDoc } from 'firebase/firestore';
 // Filters
 // ---------------------------------------------------------------------
 // A filters object looks like:
-//   { keywords: 'some words', tags: ['Tag A'], likes: 'asc' | 'desc' | null, date: 'latest' | 'oldest' | null }
+//   { keywords: 'some words', tags: ['Tag A'],
+//     scam: 'most' | 'least' | null, date: 'latest' | 'oldest' | null }
 // The default (nothing chosen) means: every post, newest first.
 
 // 'any' = a post matches if it has AT LEAST ONE of the chosen tags.
@@ -16,16 +16,24 @@ const TAG_MATCH = 'any';
 const TAGS_DOC = doc(db, 'posts', 'Tags'); // same doc the Create Post page reads
 
 export function defaultFilters() {
-  return { keywords: '', tags: [], likes: null, date: null };
+  return { keywords: '', tags: [], scam: null, date: null };
 }
 
 export function hasActiveFilters(filters) {
-  return Boolean(filters.keywords || filters.tags.length || filters.likes || filters.date);
+  return Boolean(filters.keywords || filters.tags.length || filters.scam || filters.date);
 }
 
 // Returns a NEW array: filtered by keywords/tags, then sorted.
-// Sort rules: likes (if chosen) is the main sort and date breaks ties;
-// with no likes choice the date choice decides; with neither it is newest first.
+// Scam rating = the share of votes that said "scam": scamCount / (scamCount + notScamCount).
+// Posts with no votes yet count as 0%.
+function scamRating(post) {
+  const total = post.scamCount + post.notScamCount;
+  return total ? post.scamCount / total : 0;
+}
+
+// Sort rules: scam rating (if chosen) is the main sort (scamCount breaks equal ratings)
+// and date breaks any remaining ties; with no rating choice the date choice decides;
+// with nothing chosen it is newest first.
 export function filterAndSortPosts(posts, filters) {
   const terms = filters.keywords.toLowerCase().split(/\s+/).filter(Boolean);
 
@@ -47,11 +55,12 @@ export function filterAndSortPosts(posts, filters) {
 
   const dateDirection = filters.date === 'oldest' ? 1 : -1; // -1 = newest first
   result.sort((a, b) => {
-    if (filters.likes) {
-      const likeDiff = filters.likes === 'asc'
-        ? a.likeCount - b.likeCount
-        : b.likeCount - a.likeCount;
-      if (likeDiff) return likeDiff;
+    if (filters.scam) {
+      const direction = filters.scam === 'most' ? -1 : 1; // 'most' = highest rating first
+      const ratingDiff = scamRating(a) - scamRating(b);
+      if (ratingDiff) return direction * ratingDiff;
+      const countDiff = a.scamCount - b.scamCount;
+      if (countDiff) return direction * countDiff;
     }
     return dateDirection * (a.createdAt - b.createdAt);
   });
@@ -93,15 +102,15 @@ function overlayHtml() {
             <div id="filters-tag-status" class="form-text mt-0"></div>
           </div>
 
-          <div class="filters-group bg-body-secondary rounded-3 px-3 py-2 mb-3" role="radiogroup" aria-labelledby="filters-likes-label">
-            <span id="filters-likes-label" class="fw-bold">Likes:</span>
+          <div class="filters-group bg-body-secondary rounded-3 px-3 py-2 mb-3" role="radiogroup" aria-labelledby="filters-scam-label">
+            <span id="filters-scam-label" class="fw-bold">Scam rating:</span>
             <div class="form-check form-check-reverse m-0">
-              <input class="form-check-input" type="radio" name="filters-likes" id="filters-likes-asc" value="asc">
-              <label class="form-check-label small" for="filters-likes-asc">Ascending</label>
+              <input class="form-check-input" type="radio" name="filters-scam" id="filters-scam-most" value="most">
+              <label class="form-check-label small" for="filters-scam-most">Most Likely</label>
             </div>
             <div class="form-check form-check-reverse m-0">
-              <input class="form-check-input" type="radio" name="filters-likes" id="filters-likes-desc" value="desc">
-              <label class="form-check-label small" for="filters-likes-desc">Descending</label>
+              <input class="form-check-input" type="radio" name="filters-scam" id="filters-scam-least" value="least">
+              <label class="form-check-label small" for="filters-scam-least">Least Likely</label>
             </div>
           </div>
 
@@ -225,7 +234,7 @@ export function initFilters(openButton, onApply) {
   function fillForm(filters) {
     keywordsInput.value = filters.keywords;
     draftTags = [...filters.tags];
-    setRadio('filters-likes', filters.likes);
+    setRadio('filters-scam', filters.scam);
     setRadio('filters-date', filters.date);
     setPickerOpen(false);
     renderTags();
@@ -235,7 +244,7 @@ export function initFilters(openButton, onApply) {
     return {
       keywords: keywordsInput.value.trim(),
       tags: [...draftTags],
-      likes: form.querySelector('input[name="filters-likes"]:checked')?.value ?? null,
+      scam: form.querySelector('input[name="filters-scam"]:checked')?.value ?? null,
       date: form.querySelector('input[name="filters-date"]:checked')?.value ?? null
     };
   }

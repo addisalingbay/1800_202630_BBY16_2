@@ -6,7 +6,6 @@
 // Manages the login/signup form behaviour and redirects.
 // -------------------------------------------------------------
 
-import 'bootstrap/dist/css/bootstrap.min.css';
 import 'bootstrap';
 import {
     loginUser,
@@ -54,14 +53,11 @@ function initAuthUI() {
         clearTimeout(errorTimeout);
     }
 
-    // Enable/disable submit button for forms
     function setSubmitDisabled(form, disabled) {
         const submitBtn = form?.querySelector('[type="submit"]');
         if (submitBtn) submitBtn.disabled = disabled;
     }
 
-    // --- Event Listeners ---
-    // Toggle buttons
     toSignupBtn?.addEventListener('click', (e) => {
         e.preventDefault();
         hideError();
@@ -130,5 +126,5 @@ function initAuthUI() {
     });
 
 };
-// --- Initialize UI on DOMContentLoaded ---
+
 document.addEventListener('DOMContentLoaded', initAuthUI)

@@ -1,0 +1,37 @@
+
+.scam-theme .login-card {
+  background-color: #181818;
+  box-shadow: inset 0 0 0 1px #2A3A20;
+}
+.scam-theme .login-card h2,
+.scam-theme .login-card .form-text,
+.scam-theme .login-card small { color: #E3F6BE; }
+.scam-theme .login-card .form-text,
+.scam-theme .login-card small { opacity: .8; }
+
+.scam-theme .login-input {
+  background-color: #0f0f0f;
+  color: #E3F6BE;
+}
+.scam-theme .login-input::placeholder { color: rgba(227, 246, 190, .5); }
+.scam-theme .login-input:focus {
+  background-color: #0f0f0f;
+  color: #E3F6BE;
+  box-shadow: 0 0 0 .2rem rgba(135, 241, 80, .35);
+}
+
+.scam-theme .login-btn {
+  border: 0;
+  background-color: #87F150;
+  color: #14210D;
+}
+.scam-theme .login-btn:hover,
+.scam-theme .login-btn:focus-visible,
+.scam-theme .login-btn:active { background-color: #E3F6BE; color: #14210D; }
+.scam-theme .login-btn:disabled { background-color: #87F150; color: #14210D; opacity: .6; }
+
+.scam-theme .login-card a { color: #87F150; }
+.scam-theme .login-card a:hover,
+.scam-theme .login-card a:focus-visible { color: #E3F6BE; }
+
+.login-wrap { max-width: 420px; }
