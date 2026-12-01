@@ -31,32 +31,33 @@ Developed for the COMP 1800 course, this project applies User-Centred Design pra
 
 ## Usage
 
-To run the application locally:
-
-1.  **Clone** the repository.
-2.  **Install dependencies** by running `npm install` in the project root directory.
-3.  **Start the development server** by running the command: `npm run dev`.
-4.  Open your browser and visit the local address shown in your terminal (usually `http://localhost:5173` or similar).
-
-Once the application is running:
-
-1.  Browse the list of hiking trails displayed on the main page.
-2.  Click the heart icon (or similar) to mark a trail as a favorite.
-3.  View your favorite hikes in the favorites section.
+Use 'npm run dev' to start project
 
 ---
 
 ## Project Structure
 
 ```
-elmo-hikes/
-├── src/
-│   ├── main.js
-├── styles/
-│   └── style.css
-├── public/
+1800_202630_BBY16_2/
+├── for_you_page/
+│   ├── bookmarked.css
+    ├── bookmarked.html
+    ├── bookmarked.js
+├── hero/
 ├── images/
-├── index.html
+├── node_modules/
+├── src/
+    ├── main.js
+├── styles
+├── Web_Files/
+    ├── css
+    ├── html
+    ├── js
+├── .env
+├── .gitignore
+├── firebase.json
+├── firestore.rules
+├── package-lock.json
 ├── package.json
 ├── README.md
 ```
@@ -73,27 +74,15 @@ elmo-hikes/
 
 ## Acknowledgments
 
-- Trail data and images are for demonstration purposes only.
-- Code snippets were adapted from resources such as [Stack Overflow](https://stackoverflow.com/) and [MDN Web Docs](https://developer.mozilla.org/).
-- Icons sourced from [FontAwesome](https://fontawesome.com/) and images from [Unsplash](https://unsplash.com/).
-
 ---
 
 ## Limitations and Future Work
 
 ### Limitations
 
-- Limited trail details (e.g., no live trail conditions).
-- Accessibility features can be further improved.
-
 ### Future Work
-
-- Implement map view and trailhead directions.
-- Add filtering and sorting options (e.g., by difficulty, distance).
-- Create a dark mode for better usability in low-light conditions.
 
 ---
 
 ## License
 
-This project is licensed under the MIT License. See the LICENSE file for details.
