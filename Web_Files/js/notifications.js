@@ -4,6 +4,10 @@
 // The overlay is notificationPage.html inside #notificationsFrame, so it keeps
 // its original look. The bell does what the old "Open Notifications" button did.
 // ---------------------------------------------------------------------
+
+import bellIcon from '../../images/bell.png';
+import bellNotifIcon from '../../images/bell_notif.png';
+
 const bell = document.getElementById('notificationsButton');
 const frame = document.getElementById('notificationsFrame');
 
@@ -60,7 +64,5 @@ window.addEventListener('message', (event) => {
   const bellImage = bell.querySelector('img');
   if (!bellImage) return;
 
-  bellImage.src = event.data.hasNotifications
-    ? '../../images/bell_notif.png'
-    : '../../images/bell.png';
+  bellImage.src = event.data.hasNotifications ? bellNotifIcon : bellIcon;
 });

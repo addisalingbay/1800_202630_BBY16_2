@@ -1,5 +1,26 @@
 {
   "firestore": {
     "rules": "firestore.rules"
+  },
+  "hosting": {
+    "public": "dist",
+    "cleanUrls": true,
+    "ignore": [
+      "firebase.json",
+      "**/.*",
+      "**/node_modules/**"
+    ],
+    "redirects": [
+      {
+        "source": "/",
+        "destination": "/Web_Files/html/loginPage",
+        "type": 302
+      },
+      {
+        "source": "/loginPage",
+        "destination": "/Web_Files/html/loginPage",
+        "type": 302
+      }
+    ]
   }
 }
