@@ -14,6 +14,7 @@ import {
   where,
   writeBatch
 } from 'firebase/firestore';
+import filterIcon from '../../images/filter.png';
 
 const feed = document.getElementById('post-feed');
 const sentinel = document.getElementById('feed-sentinel');
@@ -977,10 +978,10 @@ onAuthStateChanged(auth, (user) => {
 
   // Add the filter button once 
   const greetingDiv = document.getElementById('greeting');
-  const pageName = window.location.pathname.split('/').pop();
-  const showsFilters = pageName === 'for-you.html' || pageName === 'homePage.html';
+  const pageName = window.location.pathname.split('/').pop().replace(/\.html$/, '');
+  const showsFilters = pageName === 'for-you' || pageName === 'homePage';
   if (greetingDiv && showsFilters && !document.getElementById('filter-open')) {
-    greetingDiv.insertAdjacentHTML('beforeend', `<button type="button" id="filter-open" class="filter-open-button" aria-label="Open filters" aria-haspopup="dialog"><img src="../../images/filter.png" width="45px" alt=""></button>`);
+    greetingDiv.insertAdjacentHTML('beforeend', `<button type="button" id="filter-open" class="filter-open-button" aria-label="Open filters" aria-haspopup="dialog"><img src="${filterIcon}" width="45px" alt=""></button>`);
     initFilters(document.getElementById('filter-open'), handleFiltersApplied);
   }
 
