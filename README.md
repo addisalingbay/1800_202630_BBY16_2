@@ -10,23 +10,23 @@ Developed for the COMP 1800 course, this project applies User-Centred Design pra
 
 ## Features
 
-- Browse posts in feed
-- Commenting/voting on posts
-- Creating posts
-- Viewing your own posts
-- Saving posts in personal folders
-- Viewing notifications on new posts
-- Filtering posts
-
+- Sign up and log in with email and password
+- Browse a feed of scam posts and open any post to read and write comments
+- Vote on a post as "scam" or "not scam" (long press the eye icon), and give comments a thumbs up or down
+- Create posts with a title, description, tags, and an optional image link
+- View your own posts
+- Save posts into your own folders
+- Filter the feed by keyword, tag, scam rating, or date
+- Notifications panel (in-app only, see limitations)
+- Settings panel with account info and sign out
 ---
 
 ## Technologies Used
 
-- **Frontend**: HTML, CSS, JavaScript
-- **Build Tool**: [Vite](https://vitejs.dev/)
-- **Backend**: Firebase for hosting
-- **Database**: Firestore
-
+- **Frontend:** HTML, CSS, JavaScript, [Bootstrap 5](https://getbootstrap.com/)
+- **Build tool:** [Vite](https://vitejs.dev/)
+- **Auth and database:** Firebase Authentication and Cloud Firestore
+- **Hosting:** Firebase Hosting
 ---
 
 ## Usage
@@ -38,31 +38,22 @@ Use 'npm run dev' to start project
 ## Project Structure
 
 ```
-1800_202630_BBY16_2/
-├── for_you_page/
-│   ├── bookmarked.css
-    ├── bookmarked.html
-    ├── bookmarked.js
-├── hero/
-├── images/
-├── node_modules/
-├── src/
-    ├── main.js
-├── styles
+.
 ├── Web_Files/
-    ├── css
-    ├── html
-    ├── js
-├── .env
-├── .gitignore
-├── firebase.json
-├── firestore.rules
-├── package-lock.json
-├── package.json
-├── README.md
+│   ├── html/            Page markup (login, home, for-you, create post, my posts, comments, ...)
+│   ├── css/             Page styles
+│   └── js/              Page logic, auth helpers, Firebase setup, saved posts, filters
+├── for_you_page/
+│   └── bookmarked_page/ Saved posts page
+├── src/main.js          Bootstrap import
+├── images/              Icons and images
+├── firestore.rules      Firestore security rules
+├── firebase.json        Hosting and rules config
+├── vite.config.js       Lists each HTML page as a build entry
+└── package.json
 ```
 
----
+
 
 ## Contributors
 
@@ -74,15 +65,24 @@ Use 'npm run dev' to start project
 
 ## Acknowledgments
 
----
+- [Firebase](https://firebase.google.com/), [Vite](https://vitejs.dev/), and [Bootstrap](https://getbootstrap.com/) documentation
+- COMP 1800 instructors at BCIT for the project template and guidance
 
 ## Limitations and Future Work
 
 ### Limitations
+- The settings panel is only partly built. "Appearance", "Contact us", and "About us" don't do anything yet.
+- Comments are single comments only. You can't reply to other comments, so there's no real discussion thread.
+- Notifications only show inside the app. Nothing is sent to users by email or push.
+- Posts can't be deleted or edited once created.
+- Images are added by pasting a link, not by uploading a file.
+- The `posts/Tags` document has to be created by hand.
 
 ### Future Work
 
----
-
+- Finish the settings panel (appearance, contact us, about us)
+- Replies and proper discussions in comment sections
+- Email notifications when a new post is created
+- Image uploads, and editing or deleting your own posts
 ## License
 
