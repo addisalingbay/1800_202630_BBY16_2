@@ -1,13 +1,7 @@
 import { db } from './firebaseConfig.js';
 import { doc, getDoc } from 'firebase/firestore';
 
-// ---------------------------------------------------------------------
 // Filters
-// ---------------------------------------------------------------------
-// A filters object looks like:
-//   { keywords: 'some words', tags: ['Tag A'],
-//     scam: 'most' | 'least' | null, date: 'latest' | 'oldest' | null }
-// The default (nothing chosen) means: every post, newest first.
 
 // 'any' = a post matches if it has AT LEAST ONE of the chosen tags.
 // Change to 'all' to require EVERY chosen tag.
@@ -23,17 +17,13 @@ export function hasActiveFilters(filters) {
   return Boolean(filters.keywords || filters.tags.length || filters.scam || filters.date);
 }
 
-// Returns a NEW array: filtered by keywords/tags, then sorted.
-// Scam rating = the share of votes that said "scam": scamCount / (scamCount + notScamCount).
-// Posts with no votes yet count as 0%.
+
 function scamRating(post) {
   const total = post.scamCount + post.notScamCount;
   return total ? post.scamCount / total : 0;
 }
 
-// Sort rules: scam rating (if chosen) is the main sort (scamCount breaks equal ratings)
-// and date breaks any remaining ties; with no rating choice the date choice decides;
-// with nothing chosen it is newest first.
+
 export function filterAndSortPosts(posts, filters) {
   const terms = filters.keywords.toLowerCase().split(/\s+/).filter(Boolean);
 
@@ -67,7 +57,7 @@ export function filterAndSortPosts(posts, filters) {
   return result;
 }
 
-// ---------------------------------------------------------------------
+
 // UI
 // ---------------------------------------------------------------------
 function overlayHtml() {
@@ -224,7 +214,7 @@ export function initFilters(openButton, onApply) {
     setPickerOpen(tagPicker.classList.contains('d-none'));
   });
 
-  // ---- form <-> filters ----
+  //form - filters 
   function setRadio(name, value) {
     form.querySelectorAll(`input[name="${name}"]`).forEach((input) => {
       input.checked = input.value === value;
@@ -249,7 +239,7 @@ export function initFilters(openButton, onApply) {
     };
   }
 
-  // ---- open / close ----
+  //  open / close 
   function openFilters() {
     fillForm(applied); // always start from what is currently applied
     overlay.inert = false;

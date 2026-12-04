@@ -2,19 +2,8 @@ import { db, auth } from "./firebaseConfig.js";
 import { collection, doc, getDoc, serverTimestamp, writeBatch } from "firebase/firestore";
 import { onAuthStateChanged } from "firebase/auth";
 
-// ---------------------------------------------------------------------
+
 // Create Post
-// ---------------------------------------------------------------------
-// Submitting the form saves ONE post into the shared feed:
-//
-//   posts/{postId}                      <- what the For You feed reads, so
-//                                          every signed-in user can see it
-//   users/{uid}/createdPosts/{postId}   <- the author's own list (kept from the
-//                                          original design); just points at it
-//
-// Both writes happen in one batch: either both are saved or neither is.
-// The image is a pasted https:// link stored in the post's `imageUrl` field
-// (no Firebase Storage involved).
 
 const form = document.getElementById("createPost");
 const titleInput = document.getElementById("title");
@@ -33,7 +22,6 @@ const returnButton = document.getElementById("returnButton");
 const postError = document.getElementById("postError");
 
 const FEED_PAGE = "homePage.html";
-// These limits match the Firestore security rules for posts.
 const MAX_TITLE = 160;
 const MAX_DESCRIPTION = 10000;
 const MAX_IMAGE_URL = 2048;
@@ -86,9 +74,9 @@ function imageLoads(url) {
   });
 }
 
-// ---------------------------------------------------------------------
+
 // Tags: kept in this array and drawn as Bootstrap badges inside #postTags.
-// ---------------------------------------------------------------------
+
 
 const TAGS_DOC = doc(db, "posts", "Tags");
 let allTags = [];          // every premade tag, in database order
@@ -170,7 +158,7 @@ addTagsButton.addEventListener("click", () => {
 });
 
 
-// Show / hide the image-link field (Bootstrap's d-none utility).
+// Show / hide the image-link field 
 addImagesButton.addEventListener("click", () => {
   imageLinkSection.classList.toggle("d-none");
   if (!imageLinkSection.classList.contains("d-none")) imageUrlInput.focus();

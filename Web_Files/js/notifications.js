@@ -1,10 +1,9 @@
 
-// ---------------------------------------------------------------------
+
 // The bell in the homepage top bar opens the notifications overlay.
-// The overlay is notificationPage.html inside #notificationsFrame, so it keeps
-// its original look. The bell does what the old "Open Notifications" button did.
-// ---------------------------------------------------------
-// ------------
+
+
+
 
 import bellIcon from '../../images/bell.png';
 import bellNotifIcon from '../../images/bell_notif.png';
@@ -42,7 +41,7 @@ if (bell && frame) {
     else console.error('notificationPage.html did not load, so notifications cannot be opened.');
   });
 
-  // notificationPage.html reports when its drawer closes (X, Esc, ...).
+
   window.addEventListener('message', (event) => {
     if (event.source !== frame.contentWindow) return;
     if (!event.data || event.data.type !== 'notifications-closed') return;

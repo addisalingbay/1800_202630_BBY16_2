@@ -14,6 +14,7 @@ import {
   where,
   writeBatch
 } from 'firebase/firestore';
+import filterIcon from '../../images/filter.png';
 
 const feed = document.getElementById('post-feed');
 const sentinel = document.getElementById('feed-sentinel');
@@ -37,7 +38,6 @@ const postsSubscribers = new Set();
 const likedPostIds = new Set();
 const pendingLikes = new Set();
 let stopLikesListener = null;
-// NOTE: the "like" data is now the EYE ("I have seen / experienced this"):
 // users/{uid}/likedPosts/{postId} is the user's marker and posts/{postId}.likeCount is the number next to the eye.
 
 // Scam votes (the popup that opens when the eye is long pressed): the signed-in
@@ -48,11 +48,11 @@ let stopScamVotesListener = null;
 let scamPopupPostId = null;           // the post whose popup is open
 
 // Comment thumbs: the user's own reaction on each comment of the open post.
-const myCommentVotes = new Map();     // commentId -> 'up' | 'down'
+const myCommentVotes = new Map();     
 const pendingCommentVotes = new Set();
 let stopCommentVotesListener = null;
 
-// Share links look like ...homePage.html?post=<postId>
+// Share links look like homePage.html?post=<postId>
 let deepLinkPostId = new URLSearchParams(window.location.search).get('post');
 
 const overlay = document.getElementById('post-details');
@@ -110,9 +110,9 @@ function tagsHtml(tags) {
   ).join('')}</div>`;
 }
 
-// ---------------------------------------------------------------------
+
 // Bookmark (save to a folder)
-// ---------------------------------------------------------------------
+
 function bookmarkButtonHtml(postId) {
   const saved = isSaved(postId);
   return `<button type="button" class="btn btn-link p-0 fs-4 lh-1 post-action ${saved ? 'saved-active' : 'text-body'}" data-bookmark-button data-bookmark-post="${escapeHtml(postId)}" aria-label="${saved ? 'Saved. Change folder' : 'Save post'}" aria-pressed="${saved}"><i class="bi ${saved ? 'bi-bookmark-fill' : 'bi-bookmark'}"></i></button>`;
@@ -133,9 +133,8 @@ function syncBookmarkUI() {
   });
 }
 
-// ---------------------------------------------------------------------
 // Actions row: eye (+ count), comments (+ count), share
-// ---------------------------------------------------------------------
+
 // Share of people who voted "scam" and "not a scam" (the two always add up to 100).
 function scamPercentages(post) {
   const total = post.scamCount + post.notScamCount;
@@ -291,9 +290,9 @@ function startPostsFeed() {
   });
 }
 
-// ---------------------------------------------------------------------
+
 // Likes
-// ---------------------------------------------------------------------
+
 // users/{uid}/likedPosts/{postId}  -> one doc per (user, post), so a user can
 //                                     only ever like a post once.
 // posts/{postId}.likeCount         -> the counter shown next to the heart.
@@ -353,9 +352,9 @@ async function toggleEye(postId) {
   }
 }
 
-// ---------------------------------------------------------------------
+
 // Scam / not scam votes (long press on the eye)
-// ---------------------------------------------------------------------
+
 // users/{uid}/scamVotes/{postId} -> { postId, vote, votedAt }   one vote per user per post
 // posts/{postId}.scamCount / .notScamCount                      the two counters
 // The marker and the counters change together in one atomic batch.
@@ -443,9 +442,9 @@ function stopLikes() {
   syncEyeUI();
 }
 
-// ---------------------------------------------------------------------
+
 // Share
-// ---------------------------------------------------------------------
+
 function postShareUrl(postId) {
   const url = new URL(window.location.href);
   url.search = '';
@@ -860,9 +859,9 @@ feed.addEventListener('keydown', (event) => {
   }
 });
 
-// ---------------------------------------------------------------------
+
 // Long press on the eye opens the scam / not scam popup
-// ---------------------------------------------------------------------
+
 const LONG_PRESS_MS = 500;
 let pressTimer = null;
 let longPressHappened = false;
@@ -977,10 +976,10 @@ onAuthStateChanged(auth, (user) => {
 
   // Add the filter button once 
   const greetingDiv = document.getElementById('greeting');
-  const pageName = window.location.pathname.split('/').pop();
-  const showsFilters = pageName === 'for-you.html' || pageName === 'homePage.html';
+  const pageName = window.location.pathname.split('/').pop().replace(/\.html$/, '');
+  const showsFilters = pageName === 'for-you' || pageName === 'homePage';
   if (greetingDiv && showsFilters && !document.getElementById('filter-open')) {
-    greetingDiv.insertAdjacentHTML('beforeend', `<button type="button" id="filter-open" class="filter-open-button" aria-label="Open filters" aria-haspopup="dialog"><img src="../../images/filter.png" width="45px" alt=""></button>`);
+    greetingDiv.insertAdjacentHTML('beforeend', `<button type="button" id="filter-open" class="filter-open-button" aria-label="Open filters" aria-haspopup="dialog"><img src="${filterIcon}" width="45px" alt=""></button>`);
     initFilters(document.getElementById('filter-open'), handleFiltersApplied);
   }
 
